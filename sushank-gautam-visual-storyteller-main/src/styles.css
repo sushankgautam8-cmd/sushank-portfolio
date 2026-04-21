@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-neon-mint: var(--neon-mint);
+  --color-neon-red: var(--neon-red);
+  --color-neon-purple: var(--neon-purple);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.1 0.005 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.15 0.005 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.15 0.005 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(0.82 0.19 163);
+  --primary-foreground: oklch(0.1 0.005 0);
+  --secondary: oklch(0.18 0.005 0);
+  --secondary-foreground: oklch(0.85 0.01 0);
+  --muted: oklch(0.2 0.005 0);
+  --muted-foreground: oklch(0.65 0.01 0);
+  --accent: oklch(0.55 0.25 310);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.6 0.24 20);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.82 0.19 163);
+  --neon-mint: oklch(0.82 0.19 163);
+  --neon-red: oklch(0.58 0.26 15);
+  --neon-purple: oklch(0.5 0.28 290);
+  --surface: oklch(0.13 0.005 0);
+  --surface-foreground: oklch(0.9 0.005 0);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .glass {
+    background: oklch(1 0 0 / 5%);
+    backdrop-filter: blur(20px);
+    border: 1px solid oklch(1 0 0 / 8%);
+  }
+
+  .glass-card {
+    background: oklch(1 0 0 / 3%);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 6%);
+    border-radius: var(--radius-lg);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    background: oklch(1 0 0 / 6%);
+    border-color: var(--color-neon-mint);
+    box-shadow: 0 0 30px oklch(0.82 0.19 163 / 10%);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px oklch(0.82 0.19 163 / 30%),
+                0 0 60px oklch(0.82 0.19 163 / 10%);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 20px oklch(0.82 0.19 163 / 50%),
+                 0 0 40px oklch(0.82 0.19 163 / 20%);
+  }
+
+  .neon-border {
+    border-color: oklch(0.82 0.19 163 / 40%);
+    box-shadow: 0 0 15px oklch(0.82 0.19 163 / 15%);
+  }
+
+  .section-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: sectionReveal 0.8s ease-out forwards;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-neon-mint), var(--color-neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hover-neon {
+    transition: all 0.3s ease;
+  }
+
+  .hover-neon:hover {
+    color: var(--color-neon-mint);
+    text-shadow: 0 0 10px oklch(0.82 0.19 163 / 40%);
+  }
+}
+
+@keyframes sectionReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.82 0.19 163 / 20%); }
+  50% { box-shadow: 0 0 40px oklch(0.82 0.19 163 / 40%); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
